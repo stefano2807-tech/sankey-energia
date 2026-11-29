@@ -116,15 +116,18 @@ ultimo = max(d1, d2, d3, d4, d5).strftime("%d/%m/%Y %H:%M")
 
 F = E - B
 G = C - A
-for nome, v in (("F", F), ("G", G)):
-    if v < 0:
-        print(f"ATTENZIONE: {nome} negativo ({v}), impostato a 0")
-F, G = max(F, 0), max(G, 0)
+F_NEG = F < 0          # True quando la potenza importata risulta negativa
+if F_NEG:
+    print(f"ATTENZIONE: F negativo ({F:.3f}), mostrato in verde")
+if G < 0:
+    print(f"ATTENZIONE: G negativo ({G}), impostato a 0")
+    G = 0
 
 TOT_TXT = f"Potenza totale utilizzata {PERIODO}"
 GRIGIO = "#999999"
 flussi = [
-    ("Potenza importata dalla rete", F, TOT_TXT, "#ec1313"),
+    ("Potenza importata dalla rete", abs(F), TOT_TXT,
+     "#009900" if F_NEG else "#ec1313"),
     ("Potenza esportata dal fotovoltaico", B, TOT_TXT, "#009900"),
     (TOT_TXT, D, "Potenza Ed. Principale", GRIGIO),
     (TOT_TXT, C, "Potenza Ed. Laboratorio", GRIGIO),
@@ -201,6 +204,8 @@ with open("output/sankeymatic.txt", "w", encoding="utf-8") as fh:
     for s, v, t, c in flussi:
         colore = f" {c}" if c != GRIGIO else ""
         fh.write(f"{s} [{v:g}] {t}{colore}\n")
+    if F_NEG:
+        fh.write(f"// F negativo: {F:.3f} (SankeyMATIC accetta solo valori positivi)\n")
     fh.write("\n" + IMPOSTAZIONI.strip() + "\n")
 
 # ===================== IMMAGINE =====================
@@ -301,7 +306,13 @@ for n in nodi:
         x, ha = xl[n] - 12, "right"
     else:
         x, ha = xl[n] + LARG_NODO + 12, "left"
-    tv = ax.text(x, yc - 16, f"{valore[n]:.3f} kW", ha=ha, va="center",
+    if n == "Potenza importata dalla rete" and F_NEG:
+        testo_valore = f"-{valore[n]:.3f} kW"      # valore negativo
+    elif n == TOT_TXT:
+        testo_valore = f"{D + C:.3f} kW"           # Ed. Principale + Ed. Laboratorio
+    else:
+        testo_valore = f"{valore[n]:.3f} kW"
+    tv = ax.text(x, yc - 16, testo_valore, ha=ha, va="center",
                  fontsize=pt(36), color="black", zorder=6)
     tn = ax.text(x, yc + 19, NOME_IMG.get(n, n), ha=ha, va="center",
                  fontsize=pt(26), color="black", zorder=6)
@@ -333,7 +344,7 @@ for n, tv, tn in etichette:
                                 zorder=2.5))
 
 if MOSTRA_DATA:
-    ax.text(30, 50, f"Mappa distribuzione di Potenza attiva - dati aggiornati al {ultimo}",
+    ax.text(30, 50, f"{PERIODO} - dati aggiornati al {ultimo}",
             ha="left", va="center", fontsize=pt(26), color="#555555")
 
 fig.savefig("output/sankey.png", dpi=DPI, facecolor="white")
