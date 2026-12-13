@@ -1,10 +1,9 @@
-Potenza importata dalla rete [0.473] Potenza totale utilizzata Ottobre 2026 #009900
-Potenza esportata dal fotovoltaico [1.514] Potenza totale utilizzata Ottobre 2026 #009900
-Potenza totale utilizzata Ottobre 2026 [1.041] Potenza Ed. Principale
+Potenza importata dalla rete [0.011] Potenza totale utilizzata Ottobre 2026 #ec1313
+Potenza esportata dal fotovoltaico [1.142] Potenza totale utilizzata Ottobre 2026 #009900
+Potenza totale utilizzata Ottobre 2026 [1.152] Potenza Ed. Principale
 Potenza totale utilizzata Ottobre 2026 [0] Potenza Ed. Laboratorio
-Potenza Ed. Laboratorio [0.074] Potenza UTA-Clima
+Potenza Ed. Laboratorio [0.078] Potenza UTA-Clima
 Potenza Ed. Laboratorio [0] Potenza altre utenze
-// F negativo: -0.473 (SankeyMATIC accetta solo valori positivi)
 
 size w 800
   h 700
