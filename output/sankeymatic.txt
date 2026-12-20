@@ -1,9 +1,9 @@
-Potenza importata dalla rete [1.472] Potenza totale utilizzata Ottobre 2026 #ec1313
-Potenza esportata dal fotovoltaico [0.101] Potenza totale utilizzata Ottobre 2026 #009900
-Potenza totale utilizzata Ottobre 2026 [0.953] Potenza Ed. Principale
-Potenza totale utilizzata Ottobre 2026 [0.62] Potenza Ed. Laboratorio
+Potenza importata dalla rete [1.563] Potenza totale utilizzata Ottobre 2026 #ec1313
+Potenza esportata dal fotovoltaico [0.085] Potenza totale utilizzata Ottobre 2026 #009900
+Potenza totale utilizzata Ottobre 2026 [1.013] Potenza Ed. Principale
+Potenza totale utilizzata Ottobre 2026 [0.635] Potenza Ed. Laboratorio
 Potenza Ed. Laboratorio [0.075] Potenza UTA-Clima
-Potenza Ed. Laboratorio [0.545] Potenza altre utenze
+Potenza Ed. Laboratorio [0.56] Potenza altre utenze
 
 size w 800
   h 700
